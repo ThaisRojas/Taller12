@@ -31,6 +31,9 @@ namespace Best_Practices.Repositories
             return _memoryCollection.Vehicles;
         }
 
-        
+        public IEnumerable<Best_Practices.Models.Vehicle> GetAll()
+        {
+            return new List<Best_Practices.Models.Vehicle>();
+        }
     }
 }

@@ -7,13 +7,12 @@ namespace Best_Practices.Infraestructure.Factories
     {
         public override Vehicle Create()
         {
-            var builder = new CarBuilder();
-
-            builder.SetColor("Red");
-            builder.SetBrand("Ford");
-            builder.SetModel("Escape");
-
-            return builder.Build();
+            return new CarBuilder()
+                .SetBrand("Ford")
+                .SetModel("Escape")
+                .SetColor("Red")
+                .SetYear(2026)
+                .Build();
         }
     }
 }

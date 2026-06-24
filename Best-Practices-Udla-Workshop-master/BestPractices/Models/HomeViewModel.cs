@@ -1,13 +1,14 @@
-﻿using Best_Practices.Infraestructure.Singletons;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
 
 namespace Best_Practices.Models
 {
     public class HomeViewModel
     {
         public ICollection<Vehicle> Vehicles { get; set; }
+
+        public HomeViewModel()
+        {
+            Vehicles = new List<Vehicle>();
+        }
     }
 }

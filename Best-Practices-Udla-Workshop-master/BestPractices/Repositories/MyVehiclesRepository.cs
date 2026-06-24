@@ -1,39 +1,30 @@
-﻿using Best_Practices.Infraestructure.Singletons;
-using Best_Practices.Models;
+﻿using Best_Practices.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
 
 namespace Best_Practices.Repositories
 {
     public class MyVehiclesRepository : IVehicleRepository
     {
-        private readonly VehicleCollection _memoryCollection;
+        private readonly List<Vehicle> vehicles = new List<Vehicle>();
 
-        public MyVehiclesRepository()
-        {
-            _memoryCollection = VehicleCollection.Instance;
-        }
 
         public void AddVehicle(Vehicle vehicle)
         {
-            _memoryCollection.Vehicles.Add(vehicle);
+            vehicles.Add(vehicle);
         }
 
-        public Vehicle Find(string id)
+
+        public Vehicle Find(Guid id)
         {
-           return  _memoryCollection.Vehicles.FirstOrDefault(v => v.ID.Equals(new Guid(id)));
+            return vehicles.FirstOrDefault(x => x.ID == id);
         }
 
-        public ICollection<Vehicle> GetVehicles()
-        {
-            return _memoryCollection.Vehicles;
-        }
 
-        public IEnumerable<Best_Practices.Models.Vehicle> GetAll()
+        public IEnumerable<Vehicle> GetAll()
         {
-            return new List<Best_Practices.Models.Vehicle>();
+            return vehicles;
         }
     }
 }

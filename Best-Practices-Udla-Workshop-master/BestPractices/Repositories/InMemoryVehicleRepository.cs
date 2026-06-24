@@ -1,3 +1,4 @@
+using Best_Practices.Infraestructure.Singletons;
 using Best_Practices.Models;
 using System;
 using System.Collections.Generic;
@@ -7,28 +8,31 @@ namespace Best_Practices.Repositories
 {
     public class InMemoryVehicleRepository : IVehicleRepository
     {
-        // Nuestra base de datos simulada en memoria
-        private static readonly List<Vehicle> _vehicles = new List<Vehicle>();
+        private readonly VehicleCollection collection;
+
+
+        public InMemoryVehicleRepository()
+        {
+            collection = VehicleCollection.Instance;
+        }
+
 
         public void AddVehicle(Vehicle vehicle)
         {
-            if (vehicle.ID == Guid.Empty)
-            {
-                throw new InvalidOperationException("Vehicle must have a valid ID before adding it to the repository.");
-            }
-
-            _vehicles.Add(vehicle);
+            collection.Vehicles.Add(vehicle);
         }
 
-        public Vehicle Find(string id)
+
+        public Vehicle Find(Guid id)
         {
-            // Busca en la lista el vehículo que tenga el mismo ID
-            return _vehicles.FirstOrDefault(v => v.ID == Guid.Parse(id));
+            return collection.Vehicles
+                .FirstOrDefault(v => v.ID == id);
         }
+
 
         public IEnumerable<Vehicle> GetAll()
         {
-            return _vehicles;
+            return collection.Vehicles;
         }
     }
 }

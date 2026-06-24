@@ -1,9 +1,5 @@
 ﻿using Best_Practices.ModelBuilders;
 using Best_Practices.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 
 namespace Best_Practices.Infraestructure.Factories
 {
@@ -11,8 +7,12 @@ namespace Best_Practices.Infraestructure.Factories
     {
         public override Vehicle Create()
         {
-            var builder = new CarBuilder();
-            return builder.Build();
+            return new CarBuilder()
+                .SetBrand("Ford")
+                .SetModel("Mustang")
+                .SetColor("Red")
+                .SetYear(2026)
+                .Build();
         }
     }
 }
